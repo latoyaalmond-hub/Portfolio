@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Latoya Cooper Almond — Digital Transformation Leader, Business Strategy & Marketing Technology Executive with 20 years driving Fortune 500 outcomes.">
+<meta name="keywords" content="Latoya Cooper Almond, digital transformation, marketing technology, business strategy, Adobe Experience Manager, AEM, MarTech, customer experience, program management, Atlanta">
+<title>Latoya Cooper Almond | Transformation Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1F2D3D;
+    --navy-light: #2a3d52;
+    --gold: #B08D57;
+    --gold-light: #c9a96e;
+    --cream: #F5F2EC;
+    --cream-dark: #EAE5DC;
+    --charcoal: #262626;
+    --gray: #6B6560;
+    --gray-light: #A8A29D;
+    --white: #FFFFFF;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    background: transparent;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(31, 45, 61, 0.96);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.15em;
+    color: var(--gold); text-transform: uppercase; text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; background: var(--navy);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute; right: -2rem; top: 50%; transform: translateY(-50%);
+    font-family: var(--serif); font-size: clamp(10rem, 18vw, 22rem);
+    font-weight: 700; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1px rgba(176,141,87,0.1);
+    pointer-events: none; user-select: none; white-space: nowrap;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.2em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-name {
+    font-family: var(--serif); font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 700; line-height: 1.05; color: var(--white);
+    max-width: 900px;
+    opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-name span { color: var(--gold); font-style: italic; }
+  .hero-title {
+    margin-top: 1.5rem;
+    font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 300;
+    color: rgba(255,255,255,0.65); max-width: 640px; line-height: 1.6;
+    opacity: 0; animation: fadeUp 0.9s 0.7s forwards;
+  }
+  .hero-cta {
+    margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s 0.9s forwards;
+  }
+  .btn {
+    display: inline-block; padding: 0.85rem 2rem;
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; text-decoration: none; border-radius: 2px;
+    transition: all 0.25s;
+  }
+  .btn-primary { background: var(--gold); color: var(--navy); }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline { border: 1px solid rgba(255,255,255,0.3); color: var(--white); }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    margin-top: 5rem; display: flex; gap: 3.5rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s 1.1s forwards;
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2.5rem;
+  }
+  .stat-num {
+    font-family: var(--serif); font-size: 2.75rem; font-weight: 700;
+    color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); margin-top: 0.4rem;
+  }
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0; animation: fadeUp 1s 1.4s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 50px; background: linear-gradient(var(--gold), transparent);
+    animation: scrollPulse 2s 2s infinite;
+  }
+  .scroll-text {
+    font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.4); text-transform: uppercase;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 3rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600; line-height: 1.2; color: var(--navy); margin-bottom: 3rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-quote {
+    font-family: var(--serif); font-size: 1.5rem; font-style: italic;
+    line-height: 1.6; color: var(--navy);
+    border-left: 3px solid var(--gold); padding-left: 2rem;
+    margin-bottom: 2rem;
+  }
+  .about-body { font-size: 1rem; line-height: 1.8; color: var(--gray); }
+  .about-body p + p { margin-top: 1.25rem; }
+  .competency-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .tag {
+    font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em;
+    padding: 0.4rem 0.85rem; border: 1px solid var(--gold);
+    color: var(--navy); border-radius: 2px; background: transparent;
+    transition: all 0.2s;
+  }
+  .tag:hover { background: var(--gold); color: var(--white); }
+
+  /* ── EXPERIENCE TIMELINE ── */
+  #experience { background: var(--navy); }
+  #experience .section-title { color: var(--white); }
+  #experience .section-eyebrow { color: var(--gold-light); }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(var(--gold), transparent);
+    transform-origin: top;
+    transition: transform 0.1s;
+  }
+  .timeline-item {
+    display: grid; grid-template-columns: 40px 1fr; gap: 1.5rem;
+    padding-bottom: 3.5rem; opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateY(0); }
+  .timeline-dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--gold); border: 2px solid var(--navy);
+    margin-top: 0.35rem; position: relative; left: -5px;
+    flex-shrink: 0; box-shadow: 0 0 0 4px rgba(176,141,87,0.2);
+  }
+  .timeline-content { padding-left: 0.5rem; }
+  .timeline-date {
+    font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 0.4rem;
+  }
+  .timeline-company {
+    font-family: var(--serif); font-size: 1.4rem; font-weight: 600;
+    color: var(--white); line-height: 1.2;
+  }
+  .timeline-role {
+    font-size: 0.85rem; color: rgba(255,255,255,0.5); margin: 0.25rem 0 1rem;
+    font-style: italic;
+  }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    font-size: 0.9rem; line-height: 1.65; color: rgba(255,255,255,0.7);
+    padding: 0.3rem 0 0.3rem 1.25rem; position: relative;
+  }
+  .timeline-bullets li::before {
+    content: '—'; position: absolute; left: 0; color: var(--gold);
+    font-size: 0.8rem;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--cream); }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--white); border-radius: 3px; padding: 2rem;
+    border-top: 3px solid var(--gold);
+    transition: transform 0.25s, box-shadow 0.25s;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s, box-shadow 0.25s;
+  }
+  .project-card.visible { opacity: 1; transform: translateY(0); }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(31,45,61,0.12); }
+  .project-client {
+    font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem;
+  }
+  .project-title {
+    font-family: var(--serif); font-size: 1.15rem; font-weight: 600;
+    color: var(--navy); line-height: 1.3; margin-bottom: 0.75rem;
+  }
+  .project-desc { font-size: 0.875rem; line-height: 1.7; color: var(--gray); }
+  .project-tag {
+    display: inline-block; margin-top: 1.25rem;
+    font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em;
+    color: var(--navy); background: var(--cream); padding: 0.3rem 0.7rem; border-radius: 2px;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { background: var(--cream-dark); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+  .cert-card {
+    background: var(--white); padding: 1.5rem 1.75rem; border-radius: 3px;
+    border-left: 3px solid var(--gold);
+  }
+  .cert-org {
+    font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.5rem;
+  }
+  .cert-name { font-size: 0.9rem; font-weight: 500; color: var(--navy); line-height: 1.4; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy); padding: 6rem 3rem; }
+  #contact .section-title { color: var(--white); }
+  .contact-inner { max-width: 700px; }
+  .contact-desc { font-size: 1.1rem; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 3rem; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em;
+    color: var(--white); text-decoration: none; padding: 1rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 2px;
+    transition: all 0.25s;
+  }
+  .contact-link:hover { border-color: var(--gold); color: var(--gold); }
+  .contact-link svg { opacity: 0.7; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #141a22; padding: 1.5rem 3rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-name { font-family: var(--serif); font-size: 0.95rem; color: rgba(255,255,255,0.4); }
+  .footer-note { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.25); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50%       { opacity: 1;   transform: scaleY(1.15); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-stats { gap: 2rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .hero-eyebrow, .hero-name, .hero-title, .hero-cta, .hero-stats, .scroll-indicator { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">LCA</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Credentials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text" aria-hidden="true">LCA</div>
+  <div class="section-inner">
+    <p class="hero-eyebrow">Transformation Leader &amp; Changemaker</p>
+    <h1 class="hero-name">Latoya<br>Cooper <span>Almond</span></h1>
+    <p class="hero-title">Digital, Business Strategy &amp; Marketing Technology Executive — driving purposeful transformation that enhances the human experience.</p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">20<span style="font-size:1.5rem;">+</span></div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">F500</div>
+        <div class="stat-label">Brand Clients</div>
+      </div>
+      <div>
+        <div class="stat-num">$2M<span style="font-size:1.5rem;">+</span></div>
+        <div class="stat-label">Engagement Value</div>
+      </div>
+      <div>
+        <div class="stat-num">6</div>
+        <div class="stat-label">Companies Led</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator" aria-hidden="true">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-eyebrow">The Vision</p>
+    <div class="about-grid">
+      <div>
+        <h2 class="section-title">Leverage experience<br>to <em>realize value</em></h2>
+        <blockquote class="about-quote">
+          "Latoya consistently demonstrated her expertise, professionalism, and unwavering commitment to ensuring our success during a complex period of change."
+          <footer style="font-family:var(--mono);font-size:0.65rem;color:var(--gray-light);margin-top:0.75rem;font-style:normal;">— Client, Financial Services Company</footer>
+        </blockquote>
+      </div>
+      <div>
+        <div class="about-body">
+          <p>I am a business executive, digital marketing leader, and enterprise IT engagement director with nearly twenty years of proven experience developing and implementing transformational business and marketing programs.</p>
+          <p>My primary focus is value realization for customer investments — both external and internal — empowering cross-functional teams to bring engaging customer experiences to life through the appropriate activations.</p>
+          <p>I leverage strategic business management, product management, experiential design, digital strategy, and marketing technology to drive measurable outcomes for businesses and improve customer experience.</p>
+        </div>
+        <div class="competency-list">
+          <span class="tag">Digital Transformation</span>
+          <span class="tag">Adobe Experience Manager</span>
+          <span class="tag">MarTech</span>
+          <span class="tag">Customer Journey Analytics</span>
+          <span class="tag">Agile / Scrum</span>
+          <span class="tag">SEO / SEM</span>
+          <span class="tag">Workfront</span>
+          <span class="tag">AI-Enabled Workflows</span>
+          <span class="tag">P&amp;L Management</span>
+          <span class="tag">Change Management</span>
+          <span class="tag">CX Design</span>
+          <span class="tag">Consultative Selling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-eyebrow">Career Timeline</p>
+    <h2 class="section-title" style="color:var(--white);">Built through <em>transformation</em></h2>
+    <div class="timeline" id="timeline">
+
+      <div class="timeline-item">
+        <div><div class="timeline-dot"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Feb 2021 – Jan 2025</div>
+          <div class="timeline-company">Adobe</div>
+          <div class="timeline-role">Client Partner</div>
+          <ul class="timeline-bullets">
+            <li>Led ACS relationships for Marriott International, Panera, Carnival, Discount Tire, and McDonald's, driving client retention and enterprise growth.</li>
+            <li>Served as Delivery Lead for the Travel and Hospitality strategic territory portfolio.</li>
+            <li>Collaborated with NAM, CSM, TAM, Solution Architects, and Consulting Leads to guide new business development and cohesive account planning.</li>
+            <li>Managed financial tracking, forecasting, and reporting across consulting engagements.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div><div class="timeline-dot"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Oct 2019 – Feb 2021</div>
+          <div class="timeline-company">Adobe</div>
+          <div class="timeline-role">Senior Client Partner</div>
+          <ul class="timeline-bullets">
+            <li>Owned ACS consulting relationships for The Home Depot, Rite Aid, Office Depot, Delta Air Lines, and Edelman Financial Engines.</li>
+            <li>Drove customer value realization through consultative selling, presales strategy, and product delivery management.</li>
+            <li>Led cross-functional teams across strategy, technical design, and implementation; identified upsell opportunities for technology and services.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div><div class="timeline-dot"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Oct 2014 – Jan 2019</div>
+          <div class="timeline-company">Publicis Sapient</div>
+          <div class="timeline-role">Associate Director, Program Management</div>
+          <ul class="timeline-bullets">
+            <li>Led multi-disciplinary teams across digital strategy, experience design, technology, and marketing transformation initiatives.</li>
+            <li>Managed globally distributed agile development teams and a team of project managers as people manager.</li>
+            <li>Tracked program financials on engagements valued at $2M+ using Oracle and Management Reporting tools.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div><div class="timeline-dot"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Jan 2011 – Oct 2014</div>
+          <div class="timeline-company">Nurun</div>
+          <div class="timeline-role">Senior Project Manager, PMO Lead</div>
+          <ul class="timeline-bullets">
+            <li>Led the project management discipline in the Atlanta office and served as liaison for global PMO efforts.</li>
+            <li>Managed digital projects spanning web design, development, social media, and digital marketing strategy for The Home Depot, Assurant, and Peak 10.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div><div class="timeline-dot"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Feb 2008 – Jan 2011</div>
+          <div class="timeline-company">Sparks Grove (now North Highland)</div>
+          <div class="timeline-role">Account Supervisor</div>
+          <ul class="timeline-bullets">
+            <li>Led digital marketing, branding, and customer insights projects for AT&amp;T Wireless, Genworth Financial, Arby's, and SunTrust.</li>
+            <li>Managed web analytics selection, implementation, and reporting; developed and maintained project budgets and Statements of Work.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div><div class="timeline-dot"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Jun 2005 – Feb 2008</div>
+          <div class="timeline-company">MSLGroup</div>
+          <div class="timeline-role">Senior Account Executive</div>
+          <ul class="timeline-bullets">
+            <li>Developed strategic marketing communications and internal branding programs for SunTrust, The Home Depot, Citigroup, BellSouth, and Cox Communications.</li>
+            <li>Created and managed budget proposals totaling more than $1 million; managed account coordinators and freelance teams.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-eyebrow">Selected Engagements</p>
+    <h2 class="section-title">Work that <em>moved the needle</em></h2>
+    <div class="projects-grid" id="projects-grid">
+
+      <div class="project-card">
+        <div class="project-client">The Home Depot</div>
+        <div class="project-title">Digital Business Transformation</div>
+        <div class="project-desc">Real-time data platform and customer journey analytics implementation supporting the One Home Depot goal of omnichannel personalization — measuring customer experience across in-store and digital interactions.</div>
+        <span class="project-tag">Data Platform · CX Analytics</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-client">Intercontinental Hotels Group (IHG)</div>
+        <div class="project-title">Global Site Redesign & AEM Migration</div>
+        <div class="project-desc">Multi-year, multi-track site redesign and migration to Adobe Experience Manager (AEM), including product governance strategy, federated content management across global markets, and marketing taxonomy for asset metadata.</div>
+        <span class="project-tag">AEM · Content Governance</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-client">Delta Air Lines</div>
+        <div class="project-title">Workflow Management & AI Content Strategy</div>
+        <div class="project-desc">Led Workfront implementation across multiple business units, along with a roadmap for content supply chain planning strategy including AI integrations for content creation and asset generation.</div>
+        <span class="project-tag">Workfront · AI Integration</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-client">Edelman Financial Engines</div>
+        <div class="project-title">Digital Business Transformation</div>
+        <div class="project-desc">Real-time data platform implementation plus Adobe Experience Manager (AEM Sites + Assets) rollout and marketing operations process refinement for a major financial services firm.</div>
+        <span class="project-tag">AEM Sites · Marketing Ops</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-client">Rite Aid</div>
+        <div class="project-title">Digital Transformation Strategy</div>
+        <div class="project-desc">Persona-based strategic insights for value realization from enterprise SaaS platform and recommendations for personalization across all customer experience points of engagement.</div>
+        <span class="project-tag">SaaS · Personalization Strategy</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-client">Marriott International</div>
+        <div class="project-title">Asia Campaign Pilot</div>
+        <div class="project-desc">Successful launch of a regional campaign that increased email performance rates across the Asia market, establishing a new benchmark for digital campaign execution.</div>
+        <span class="project-tag">Email Marketing · Campaign Strategy</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-client">SunTrust Bank (now Truist)</div>
+        <div class="project-title">Digital Agency of Record</div>
+        <div class="project-desc">Oversaw delivery for Digital AOR including experience design, marketing and financial services strategy, data sciences, SEO, and SEM. Also led content strategy refactoring to improve findability and authenticated user experience.</div>
+        <span class="project-tag">SEO · SEM · Experience Design</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-client">Visa</div>
+        <div class="project-title">Regional PMO Lead</div>
+        <div class="project-desc">Served as PMO Lead for a cross-functional, cross-agency team with a focus on media strategy and data sciences across regional markets.</div>
+        <span class="project-tag">PMO · Media Strategy · Data Sciences</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <p class="section-eyebrow">Credentials</p>
+    <h2 class="section-title">Always <em>learning</em></h2>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-org">Scrum Alliance</div>
+        <div class="cert-name">Certified Scrum Master (CSM)</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-org">McKinsey</div>
+        <div class="cert-name">Management Accelerator Program — Business Strategy, Problem Solving, Adaptability &amp; Resilience</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-org">Harvard Business</div>
+        <div class="cert-name">Manage Mentor — Leading People</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-org">Wharton Online</div>
+        <div class="cert-name">Strategic Management, Connected Strategy, AI for Business, Managing in the Global Digital Economy</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-org">Wharton Online</div>
+        <div class="cert-name">Digital Leadership &amp; Removing Barriers to Change</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-org">IBM</div>
+        <div class="cert-name">Introduction to AI Prompt Engineering</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-org">LinkedIn Learning</div>
+        <div class="cert-name">Executive &amp; Transformational Leadership · Generative AI for Business Leaders · Building Thought Leadership</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-org">Georgia State University</div>
+        <div class="cert-name">B.A. Journalism, Public Relations Concentration · Minor in Theatre</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-eyebrow">Let's Connect</p>
+    <div class="contact-inner">
+      <h2 class="section-title">Ready to drive<br><em>transformation together?</em></h2>
+      <p class="contact-desc">Whether you're looking for a strategic partner, a client engagement leader, or an executive who can translate vision into measurable business outcomes — let's talk.</p>
+      <div class="contact-links">
+        <a href="mailto:latoyaalmond@gmail.com" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          latoyaalmond@gmail.com
+        </a>
+        <a href="tel:6785205081" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          678.520.5081
+        </a>
+        <a href="https://linkedin.com/in/latoyaalmond" target="_blank" rel="noopener" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/latoyaalmond
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Latoya Cooper Almond</div>
+  <div class="footer-note">Transformation Leader &amp; Changemaker · Atlanta, GA</div>
+</footer>
+
+<script>
+  // Nav scroll behavior
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Intersection Observer for scroll reveals
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.timeline-item, .project-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
